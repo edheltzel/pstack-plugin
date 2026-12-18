@@ -612,8 +612,6 @@ export function applyEmpryo(root, home, plan) {
     }
     const agentsDir = join(base, EMPRYO_AGENTS);
     if (existsSync(agentsDir) && readdirSync(agentsDir).length === 0) rmdirSync(agentsDir);
-    const morphsDir = dirname(join(base, EMPRYO_MORPH));
-    if (existsSync(morphsDir) && readdirSync(morphsDir).length === 0) rmdirSync(morphsDir);
   } else if (plan.manifestChanged) {
     mkdirSync(dirname(manifestPath), { recursive: true });
     writeFileSync(manifestPath, manifestText(plan.manifest));

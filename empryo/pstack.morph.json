@@ -15,8 +15,8 @@
     "virtual": true,
     "blocks": [
       { "kind": "stats", "variant": "inline", "items": [
-        { "label": "skills", "value": "{{pulses.skills.count | default:0}}", "icon": "book" },
-        { "label": "agents", "value": "{{pulses.agents.count | default:0}}", "icon": "bot" }
+        { "label": "installed skills", "value": "{{pulses.skills.count | default:0}}", "icon": "book" },
+        { "label": "custom agents", "value": "{{pulses.agents.count | default:0}}", "icon": "bot" }
       ] },
       { "kind": "buttons", "align": "stretch", "items": [
         { "label": "Use poteto", "icon": "zap", "tone": "primary", "prompt": "/profile poteto", "send": true },
@@ -31,20 +31,20 @@
     ]
   },
   "pulses": [
-    { "id": "skills", "url": "engine://skills/installed", "every": 120, "limit": 200, "paint": false,
+    { "id": "skills", "url": "engine://skills/installed", "every": 120, "limit": 400, "paint": false,
       "map": { "id": "{{name}}", "text": "{{name}}", "detail": "{{description | truncate:140}}", "group": "{{name | match:ps-principle=principles:ps-create=verification:ps-maintain=verification:ps-=general | default:other}}" } },
     { "id": "agents", "url": "engine://agents/custom", "every": 120, "limit": 60, "paint": false,
       "map": { "id": "{{name}}", "text": "{{name}}", "detail": "{{description | truncate:140}}" } },
     { "id": "profiles", "url": "engine://profiles", "every": 30, "limit": 60, "paint": false,
-      "map": { "id": "{{name}}", "text": "{{name | match:poteto-=:poteto=poteto}}", "active": "{{active}}" } }
+      "map": { "id": "{{name}}", "text": "{{name | map:poteto=pstackexactpoteto | match:pstackexactpoteto=poteto}}", "active": "{{active}}" } }
   ],
   "extensions": [
     { "id": "pstack", "target": "workspace.tab", "title": "PStack", "icon": "sparkles",
       "blocks": [
         { "kind": "heading", "text": "PStack" },
         { "kind": "stats", "variant": "inline", "items": [
-          { "label": "skills", "value": "{{pulses.skills.count | default:0}}", "icon": "book" },
-          { "label": "agents", "value": "{{pulses.agents.count | default:0}}", "icon": "bot" }
+          { "label": "installed skills", "value": "{{pulses.skills.count | default:0}}", "icon": "book" },
+          { "label": "custom agents", "value": "{{pulses.agents.count | default:0}}", "icon": "bot" }
         ] },
         { "kind": "grid", "columns": "auto", "items": [
           { "blocks": [ { "kind": "callout", "title": "Poteto-mode", "icon": "zap", "tone": "accent", "text": "The poteto profile is per tab. Switch this tab, or start a new one with empryo --profile poteto." } ] },

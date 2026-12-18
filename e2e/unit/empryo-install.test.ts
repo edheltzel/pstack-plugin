@@ -240,7 +240,8 @@ describe("pstack empryo", () => {
     install(root, home);
     const result = runEmpryo({ root, home, mode: "remove", dryRun: false });
     expect(formatEmpryo(result)).toContain("Unlinked (3)");
-    expect(existsSync(join(home, ".empryo/morphs"))).toBe(false);
+    expect(existsSync(join(home, ".empryo/morphs/pstack.json"))).toBe(false);
+    expect(existsSync(join(home, ".empryo/morphs"))).toBe(true);
     expect(snapshot(home)).toEqual({
       ".agents/": "dir",
       ".agents/skills/": "dir",
@@ -251,6 +252,7 @@ describe("pstack empryo", () => {
       ".empryo/agents/other.md": "other\n",
       ".empryo/agents/pstack/": "dir",
       ".empryo/agents/pstack/custom.md": "custom\n",
+      ".empryo/morphs/": "dir",
     });
   });
 
