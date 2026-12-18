@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 3,
+  "runtime": 3,
+  "fallbackText": "PStack: pstack skills, agents and the poteto profile.",
+  "name": "PStack",
+  "description": "Live catalog of the pstack skills and agents, plus one-tap switch to the poteto profile for this tab.",
+  "accent": "{{pulses.profiles.rows.0.active | map:true=#e8a33d:false=#e8a33e | default:#e8a33e}}",
+  "chrome": { "ui": { "css": "[data-morph-toolbar=\"pstack\"]>*{color:var(--text-faint)}[data-morph-toolbar=\"pstack\"]:after{box-shadow:none}@container style(--morph-accent:#e8a33d){[data-morph-toolbar=\"pstack\"]>*{color:var(--warn)}[data-morph-toolbar=\"pstack\"]:after{box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--warn) 35%,transparent)}}" } },
+  "surface": {
+    "eyebrow": "pstack",
+    "title": "PStack",
+    "body": "Skills and agents from the pstack plugin.",
+    "place": "tab",
+    "icon": "sparkles",
+    "virtual": true,
+    "blocks": [
+      { "kind": "stats", "variant": "inline", "items": [
+        { "label": "installed skills", "value": "{{pulses.skills.count | default:0}}", "icon": "book" },
+        { "label": "custom agents", "value": "{{pulses.agents.count | default:0}}", "icon": "bot" }
+      ] },
+      { "kind": "buttons", "align": "stretch", "items": [
+        { "label": "Use poteto", "icon": "zap", "tone": "primary", "prompt": "/profile poteto", "send": true },
+        { "label": "Copy CLI command", "icon": "terminal", "tone": "secondary", "copy": "empryo --profile poteto" }
+      ] },
+      { "kind": "tabs", "tabs": [
+        { "label": "Principles", "blocks": [ { "kind": "list", "from": "skills", "where": { "group": "principles" } } ] },
+        { "label": "Verification", "blocks": [ { "kind": "list", "from": "skills", "where": { "group": "verification" } } ] },
+        { "label": "Other", "blocks": [ { "kind": "list", "from": "skills", "where": { "group": "general" } } ] },
+        { "label": "Agents", "blocks": [ { "kind": "list", "from": "agents" } ] }
+      ] }
+    ]
+  },
+  "pulses": [
+    { "id": "skills", "url": "engine://skills/installed", "every": 120, "limit": 400, "paint": false,
+      "map": { "id": "{{name}}", "text": "{{name}}", "detail": "{{description | truncate:140}}", "group": "{{name | match:ps-principle=principles:ps-create=verification:ps-maintain=verification:ps-=general | default:other}}" } },
+    { "id": "agents", "url": "engine://agents/custom", "every": 120, "limit": 60, "paint": false,
+      "map": { "id": "{{name}}", "text": "{{name}}", "detail": "{{description | truncate:140}}" } },
+    { "id": "profiles", "url": "engine://profiles", "every": 30, "limit": 60, "paint": false,
+      "map": { "id": "{{name}}", "text": "{{name | map:poteto=pstackexactpoteto | match:pstackexactpoteto=poteto}}", "active": "{{active}}" } }
+  ],
+  "extensions": [
+    { "id": "pstack", "target": "workspace.tab", "title": "PStack", "icon": "sparkles",
+      "blocks": [
+        { "kind": "heading", "text": "PStack" },
+        { "kind": "stats", "variant": "inline", "items": [
+          { "label": "installed skills", "value": "{{pulses.skills.count | default:0}}", "icon": "book" },
+          { "label": "custom agents", "value": "{{pulses.agents.count | default:0}}", "icon": "bot" }
+        ] },
+        { "kind": "grid", "columns": "auto", "items": [
+          { "blocks": [ { "kind": "callout", "title": "Poteto-mode", "icon": "zap", "tone": "accent", "text": "The poteto profile is per tab. Switch this tab, or start a new one with empryo --profile poteto." } ] },
+          { "blocks": [
+            { "kind": "buttons", "items": [ { "label": "Use poteto", "icon": "zap", "tone": "primary", "prompt": "/profile poteto", "send": true } ] },
+            { "kind": "buttons", "items": [ { "label": "Copy slash command", "icon": "copy", "tone": "secondary", "copy": "/profile poteto" } ] },
+            { "kind": "buttons", "items": [ { "label": "Copy CLI command", "icon": "terminal", "tone": "secondary", "copy": "empryo --profile poteto" } ] }
+          ] }
+        ] },
+        { "kind": "tabs", "tabs": [
+          { "label": "Principles", "blocks": [ { "kind": "list", "from": "skills", "where": { "group": "principles" } } ] },
+          { "label": "Verification", "blocks": [ { "kind": "list", "from": "skills", "where": { "group": "verification" } } ] },
+          { "label": "Other skills", "blocks": [ { "kind": "list", "from": "skills", "where": { "group": "general" } } ] },
+          { "label": "Agents and profiles", "blocks": [ { "kind": "list", "from": "agents" } ] }
+        ] }
+      ] }
+  ],
+  "toolbar": [
+    { "label": "PStack", "glyph": "sparkles", "open": "extension:pstack" }
+  ]
+}

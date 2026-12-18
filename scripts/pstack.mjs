@@ -355,6 +355,7 @@ export function runSync(opts) {
 
 export const EMPRYO_MANIFEST = ".empryo/pstack.json";
 export const EMPRYO_AGENTS = ".empryo/agents/pstack";
+export const EMPRYO_MORPH = ".empryo/morphs/pstack.json";
 export const EMPRYO_SKILLS = ".agents/skills";
 export const EMPRYO_ALT_SKILLS = ".empryo/skills";
 export const EMPRYO_MODES = Object.freeze(["install", "check", "remove"]);
@@ -476,6 +477,8 @@ function empryoFiles(root) {
   }
   const poteto = join(root, "empryo", "poteto.md");
   if (existsSync(poteto)) out.set(`${EMPRYO_AGENTS}/poteto.md`, readFileSync(poteto, "utf8"));
+  const morph = join(root, "empryo", "pstack.morph.json");
+  if (existsSync(morph)) out.set(EMPRYO_MORPH, readFileSync(morph, "utf8"));
   return out;
 }
 
