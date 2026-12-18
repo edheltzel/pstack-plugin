@@ -5,7 +5,7 @@
   "name": "PStack",
   "description": "Live catalog of the pstack skills and agents, plus one-tap switch to the poteto profile for this tab.",
   "accent": "{{pulses.profiles.rows.0.active | map:true=#e8a33d:false=#e8a33e | default:#e8a33e}}",
-  "chrome": { "ui": { "css": "[data-morph-toolbar=\"pstack\"]>*{color:var(--text-faint)}[data-morph-toolbar=\"pstack\"]:after{box-shadow:none}@container style(--morph-accent:#e8a33d){[data-morph-toolbar=\"pstack\"]>*{color:var(--warn)}[data-morph-toolbar=\"pstack\"]:after{box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--warn) 35%,transparent)}}" } },
+  "chrome": { "ui": { "css": "[data-morph-toolbar=\"pstack\"]{-webkit-app-region:no-drag;app-region:no-drag}[data-morph-toolbar=\"pstack\"]>*{color:var(--text-faint)}[data-morph-toolbar=\"pstack\"]:after{box-shadow:none}@container style(--morph-accent:#e8a33d){[data-morph-toolbar=\"pstack\"]>*{color:var(--warn)}[data-morph-toolbar=\"pstack\"]:after{box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--warn) 35%,transparent)}}" } },
   "surface": {
     "eyebrow": "pstack",
     "title": "PStack",
