@@ -45,6 +45,7 @@ function fixtureRoot(): string {
     cpSync(join(repo, "agents", name), join(root, "agents", name));
   }
   cpSync(join(repo, "empryo/poteto.md"), join(root, "empryo/poteto.md"));
+  cpSync(join(repo, "empryo/pstack.morph.json"), join(root, "empryo/pstack.morph.json"));
   return root;
 }
 
@@ -154,7 +155,11 @@ describe("pstack empryo", () => {
     const manifest = JSON.parse(readFileSync(join(home, ".empryo/pstack.json"), "utf8"));
     expect(realpathSync(manifest.root)).toBe(realpathSync(repo));
     expect(manifest.links).toHaveLength(skills.length);
-    expect(manifest.files).toHaveLength(agents.length + 1);
+    expect(readFileSync(join(home, ".empryo/morphs/pstack.json"), "utf8")).toBe(
+      readFileSync(join(repo, "empryo/pstack.morph.json"), "utf8"),
+    );
+    expect(manifest.files).toHaveLength(agents.length + 2);
+    expect(manifest.files).toContain(".empryo/morphs/pstack.json");
     expect(formatEmpryo(result)).toContain(`Linked (${skills.length})`);
   });
 
@@ -235,6 +240,7 @@ describe("pstack empryo", () => {
     install(root, home);
     const result = runEmpryo({ root, home, mode: "remove", dryRun: false });
     expect(formatEmpryo(result)).toContain("Unlinked (3)");
+    expect(existsSync(join(home, ".empryo/morphs"))).toBe(false);
     expect(snapshot(home)).toEqual({
       ".agents/": "dir",
       ".agents/skills/": "dir",
@@ -246,6 +252,32 @@ describe("pstack empryo", () => {
       ".empryo/agents/pstack/": "dir",
       ".empryo/agents/pstack/custom.md": "custom\n",
     });
+  });
+
+  it("ships a valid PStack morph with the pstack page, an icon-only toolbar button and no reflex", () => {
+    const morph = JSON.parse(readFileSync(join(repo, "empryo/pstack.morph.json"), "utf8"));
+    expect(morph.reflexes).toBeUndefined();
+    expect(morph.extensions.length).toBeLessThanOrEqual(6);
+    for (const ext of morph.extensions) {
+      expect(ext.id).toMatch(/^[a-z0-9][a-z0-9-]{0,23}$/);
+      expect(ext.blocks.length).toBeLessThanOrEqual(12);
+    }
+    const byTarget = Object.fromEntries(morph.extensions.map((e: { target: string }) => [e.target, e]));
+    expect(byTarget["workspace.tab"].id).toBe("pstack");
+    expect(byTarget["workspace.tab"].title).toBe("PStack");
+    expect(JSON.stringify(byTarget["workspace.tab"])).toContain('"prompt":"/profile poteto"');
+    expect(byTarget["titlebar.after"]).toBeUndefined();
+    expect(morph.toolbar).toEqual([{ label: "PStack", glyph: "sparkles", open: "extension:pstack" }]);
+    expect(JSON.stringify(byTarget["workspace.tab"])).toContain('"group":"principles"');
+    expect(morph.pulses.map((p: { url: string }) => p.url).sort()).toEqual([
+      "engine://agents/custom",
+      "engine://profiles",
+      "engine://skills/installed",
+    ]);
+    expect(morph.accent).toContain("pulses.profiles.rows.0.active");
+    expect(morph.chrome.ui.css).toContain('[data-morph-toolbar="pstack"]');
+    expect(morph.chrome.ui.css).toContain("var(--warn)");
+    expect(morph.chrome.ui.css).toContain("var(--text-faint)");
   });
 
   it("skips with one line when Empryo is not detected", () => {
