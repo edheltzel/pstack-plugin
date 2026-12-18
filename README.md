@@ -83,6 +83,7 @@ npm run empryo -- install
 | Skills `skills/ps-*` | symlinked into `~/.agents/skills/` |
 | 8 pstack agents, translated for Empryo | `~/.empryo/agents/pstack/` |
 | `poteto` profile | `~/.empryo/agents/pstack/poteto.md` |
+| PStack morph: a title-bar icon that opens the PStack page, yellow while `poteto` is on | `~/.empryo/morphs/pstack.json` |
 | Ownership manifest | `~/.empryo/pstack.json` |
 
 Keep the clone where it is: the skills are symlinks into it. Install never overwrites a file it did not create; it reports it and leaves it alone. Preview first with `npm run empryo -- install --dry-run`.
