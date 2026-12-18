@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="pstack: agent skills and poteto-mode for omp, Pi, Claude Code and Empryo">
+  <rect width="1280" height="640" fill="#0b1113"/>
+  <rect x="0" y="0" width="14" height="640" fill="#e8a33d"/>
+  <g transform="translate(1000 300)" fill="none" stroke-linejoin="round" stroke-width="6">
+    <path d="M0 -150 L150 -80 L0 -10 L-150 -80 Z" stroke="#e8a33d" fill="#e8a33d" fill-opacity=".14"/>
+    <path d="M-150 -10 L0 60 L150 -10" stroke="#e8a33d" stroke-opacity=".6"/>
+    <path d="M-150 60 L0 130 L150 60" stroke="#e8a33d" stroke-opacity=".3"/>
+  </g>
+  <text x="72" y="168" fill="#e8a33d" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="6">AGENT SKILLS PLUGIN</text>
+  <text x="72" y="292" fill="#ededed" font-family="ui-sans-serif, system-ui, sans-serif" font-size="92" font-weight="700">pstack</text>
+  <text x="72" y="372" fill="#a1a1a1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34">omp · Pi · Claude Code · Empryo</text>
+  <text x="72" y="470" fill="#ededed" font-family="ui-monospace, ui-sans-serif, monospace" font-size="30">omp plugin install pstack@pstack</text>
+  <text x="72" y="560" fill="#8c8c8c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">ps-* skills · agents · poteto-mode · edheltzel/pstack-plugin</text>
+</svg>
